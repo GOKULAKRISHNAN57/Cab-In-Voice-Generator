@@ -5,22 +5,35 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class InvoiceGeneratorTest {
 
-    //
     @Test
-    public void testNormalFareCalculation() {
+    public void testMultipleRidesTotal() {
         InvoiceGenerator generator = new InvoiceGenerator();
 
-        double result = generator.calculateFare(5.0, 10);
+        // Creating an array with 2 rides to test UC2
+        Ride[] rides = {
+                new Ride(5.0, 10),  // Ride 1: 5km * 10 + 10min * 1 = 60
+                new Ride(1.0, 5)    // Ride 2: 1km * 10 + 5min * 1 = 15
+        };
 
-        assertEquals(60.0, result);
+        // Total grand total should be 60 + 15 = 75
+        double result = generator.calculateFare(rides);
+
+        assertEquals(75.0, result);
     }
 
     @Test
-    public void testMinimumFare() {
+    public void testMultipleRidesWithMinimumFare() {
         InvoiceGenerator generator = new InvoiceGenerator();
 
-        double result = generator.calculateFare(0.1, 1);
+        // Testing what happens if one ride is below the 5 bucks minimum
+        Ride[] rides = {
+                new Ride(5.0, 10),  // Ride 1: normal math = 60
+                new Ride(0.1, 1)    // Ride 2: math is 2, so it should default to 5
+        };
 
-        assertEquals(5.0, result);
+        // Total should be 60 + 5 = 65
+        double result = generator.calculateFare(rides);
+
+        assertEquals(65.0, result);
     }
 }
